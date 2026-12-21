@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal income and expense tracker.">
+  <title>SpendNote | Income & Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SpendNote home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>spendnote</span>
+    </a>
+    <div class="top-actions">
+      <span class="today-label" id="todayLabel"></span>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour theme" title="Toggle dark mode">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>Money overview</h1>
+        <p class="subtitle">A clear view of your income, spending and remaining balance.</p>
+      </div>
+      <button class="export-button" id="exportBtn" type="button">↓ <span>Export CSV</span></button>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card">
+        <div class="card-top"><span class="summary-label">Total income</span><span class="summary-icon">↗</span></div>
+        <p class="summary-value" id="totalIncome">₹0.00</p>
+        <p class="summary-note">All recorded income</p>
+      </article>
+      <article class="summary-card expense-card">
+        <div class="card-top"><span class="summary-label">Total expenses</span><span class="summary-icon">↘</span></div>
+        <p class="summary-value" id="totalExpenses">₹0.00</p>
+        <p class="summary-note">All recorded expenses</p>
+      </article>
+      <article class="summary-card balance-card">
+        <div class="card-top"><span class="summary-label">Available balance</span><span class="summary-icon">₹</span></div>
+        <p class="summary-value" id="balance">₹0.00</p>
+        <p class="summary-note">Income minus expenses</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="formHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">TRANSACTION DETAILS</p><h2 id="formHeading">Add transaction</h2></div>
+          <span class="heading-symbol">＋</span>
+        </div>
+        <form id="transactionForm" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Monthly pocket money" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="field">
+              <label for="type">Transaction type</label>
+              <select id="type" name="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose category</option>
+                <option>Food</option><option>Travel</option><option>Shopping</option>
+                <option>Education</option><option>Salary</option><option>Pocket Money</option>
+                <option>Bills</option><option>Health</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          <button class="primary-button" type="submit"><span>＋</span> Add transaction</button>
+        </form>
+        <p class="form-hint">Tip: Add transactions as they happen to keep your records up to date.</p>
+      </section>
+
+      <section class="panel transactions-panel" aria-labelledby="transactionsHeading">
+        <div class="section-heading transaction-heading">
+          <div><p class="eyebrow">HISTORY</p><h2 id="transactionsHeading">Recent transactions</h2></div>
+          <span class="count-pill" id="transactionCount">0 records</span>
+        </div>
+        <div class="filters">
+          <label class="sr-only" for="filterType">Filter transactions</label>
+          <select id="filterType">
+            <option value="all">All transactions</option>
+            <option value="income">Income only</option>
+            <option value="expense">Expenses only</option>
+          </select>
+          <label class="sr-only" for="searchInput">Search transactions</label>
+          <input id="searchInput" type="search" placeholder="⌕  Search transactions">
+        </div>
+        <div class="transaction-list" id="transactionList" aria-live="polite">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✧</div>
+            <h3>No transactions yet</h3>
+            <p>Your money story starts with the first entry. Add a transaction to see it here.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer><span>SpendNote · Personal finance tracker</span><span>Your records stay in this browser.</span></footer>
+  </main>
+</body>
+</html>
